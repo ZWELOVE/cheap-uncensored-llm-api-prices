@@ -44,15 +44,15 @@ referral link:
 <!-- BEGIN:cost-table-en -->
 | Rank | Platform | Monthly cost (CNY) | Payment | Notes |
 |---:|---|---:|---|---|
-| 1 | Dagon Inference | 8.55 | Crypto only | Cheapest monthly cost in the SillyTavern scenario, but crypto-only. |
-| 2 | Lutheos | 8.64 | Crypto only | Second cheapest monthly cost, but crypto-only. |
-| 3 | Refuseless | 9.18 | Visa / Mastercard / crypto | 1214 build. Lowest output price overall and the cheapest card-payable option in this table. Referral disclosure below. |
-| 4 | Abliterator / OpenScale | 10.21 | Card (OpenScale adds a card fee) | Card fee on OpenScale is not included in the token price. |
-| 5 | CommentLLM | 12.85 | Unverified | Payment methods not verified; do not assume mainland-issued cards work. |
-| 6 | Experiential Labs | 19.44 | Card, with card and IP checks | Expect extra card/IP screening before paying. |
-| 7 | OpenUncensored | 28.51 | Card | 1214 build, router-style offering. Price corrected 2026-12-15 to the figure on its own docs (was 0.28 / 1.12 in the draft table). |
-| 8 | Venice / NanoGPT | 28.51 | Card | Better-known brands, noticeably higher token price. |
-| 9 | Morse | 40.50 | Card | No-retention positioning; highest price in this table. |
+| 1 | Dagon Inference | 8.55 | 🪙 Crypto only ❌ No | Cheapest monthly cost in the SillyTavern scenario, but crypto-only. |
+| 2 | Lutheos | 8.64 | 🪙 Crypto only ❌ No | Second cheapest monthly cost, but crypto-only. |
+| 3 | Refuseless | 9.18 | 💳 🪙 Visa / Mastercard / Alipay / crypto ![Alipay](https://img.shields.io/badge/Alipay-1677FF?style=flat-square&logo=alipay&logoColor=white) | 1214 build. Lowest output price overall and the cheapest card-payable option in this table. Referral disclosure below. |
+| 4 | Abliterator / OpenScale | 10.21 | 💳 Card (OpenScale adds a card fee) ⚠️ Unverified | Card fee on OpenScale is not included in the token price. |
+| 5 | CommentLLM | 12.85 | Unverified ⚠️ Unverified | Payment methods not verified; do not assume mainland-issued cards work. |
+| 6 | Experiential Labs | 19.44 | 💳 Card, with card and IP checks ⚠️ Unverified | Expect extra card/IP screening before paying. |
+| 7 | OpenUncensored | 28.51 | 💳 Card ![Alipay](https://img.shields.io/badge/Alipay-1677FF?style=flat-square&logo=alipay&logoColor=white) ![WeChat Pay](https://img.shields.io/badge/WeChat_Pay-07C160?style=flat-square&logo=wechat&logoColor=white) | 1214 build, router-style offering. Price corrected 2026-12-15 to the figure on its own docs (was 0.28 / 1.12 in the draft table). |
+| 8 | Venice / NanoGPT | 28.51 | 💳 Card ⚠️ Unverified | Better-known brands, noticeably higher token price. |
+| 9 | Morse | 40.50 | 💳 Card ⚠️ Unverified | No-retention positioning; highest price in this table. |
 <!-- END:cost-table-en -->
 
 Reading it: Dagon Inference (about CNY 8.55/month) and Lutheos (about

@@ -40,15 +40,15 @@
 <!-- BEGIN:cost-table-zh -->
 | 排名 | 平台 | 月成本（元） | 付款方式 | 备注 |
 |---:|---|---:|---|---|
-| 1 | Dagon Inference | 8.55 | 仅加密货币 | 酒馆月成本最低，但只能用加密货币付款。 |
-| 2 | Lutheos | 8.64 | 仅加密货币 | 酒馆月成本第二低，但只能用加密货币付款。 |
-| 3 | Refuseless | 9.18 | Visa / 万事达 / 加密货币 | 1214 版。输出价为全表最低，也是能用卡付的里面最便宜的。邀请链接披露见下。 |
-| 4 | Abliterator / OpenScale | 10.21 | 收卡（OpenScale 有卡手续费） | OpenScale 的卡手续费未计入 token 牌价。 |
-| 5 | CommentLLM | 12.85 | 未核实 | 付款方式未核实，不要默认大陆发行的卡能付。 |
-| 6 | Experiential Labs | 19.44 | 收卡，要过卡和 IP 检查 | 付款前要过卡和 IP 检查，门槛更高。 |
-| 7 | OpenUncensored | 28.51 | 收卡 | 1214 版，路由器模式。价格已于 2026-12-15 按其官网文档更正（草稿表原为 0.28 / 1.12）。 |
-| 8 | Venice / NanoGPT | 28.51 | 收卡 | 品牌更知名，token 价格明显更高。 |
-| 9 | Morse | 40.50 | 收卡 | 主打不留存数据；本表价格最高。 |
+| 1 | Dagon Inference | 8.55 | 🪙 仅加密货币 ❌ | 酒馆月成本最低，但只能用加密货币付款。 |
+| 2 | Lutheos | 8.64 | 🪙 仅加密货币 ❌ | 酒馆月成本第二低，但只能用加密货币付款。 |
+| 3 | Refuseless | 9.18 | 💳 🪙 Visa/Mastercard/支付宝/加密货币 ![Alipay](https://img.shields.io/badge/Alipay-1677FF?style=flat-square&logo=alipay&logoColor=white) | 1214 版。输出价为全表最低，也是能用卡付的里面最便宜的。邀请链接披露见下。 |
+| 4 | Abliterator / OpenScale | 10.21 | 💳 收卡（OpenScale 有卡手续费） ⚠️ 未核实 | OpenScale 的卡手续费未计入 token 牌价。 |
+| 5 | CommentLLM | 12.85 | 未核实 ⚠️ 未核实 | 付款方式未核实，不要默认大陆发行的卡能付。 |
+| 6 | Experiential Labs | 19.44 | 💳 收卡，要过卡和 IP 检查 ⚠️ 未核实 | 付款前要过卡和 IP 检查，门槛更高。 |
+| 7 | OpenUncensored | 28.51 | 💳 收卡 ![Alipay](https://img.shields.io/badge/Alipay-1677FF?style=flat-square&logo=alipay&logoColor=white) ![WeChat Pay](https://img.shields.io/badge/WeChat_Pay-07C160?style=flat-square&logo=wechat&logoColor=white) | 1214 版，路由器模式。价格已于 2026-12-15 按其官网文档更正（草稿表原为 0.28 / 1.12）。 |
+| 8 | Venice / NanoGPT | 28.51 | 💳 收卡 ⚠️ 未核实 | 品牌更知名，token 价格明显更高。 |
+| 9 | Morse | 40.50 | 💳 收卡 ⚠️ 未核实 | 主打不留存数据；本表价格最高。 |
 <!-- END:cost-table-zh -->
 
 读法：Dagon Inference 约 8.55 元/月、Lutheos 约 8.64 元/月最低，
