@@ -1,0 +1,71 @@
+name: Handle trial-end Issue reply
+
+# Only the repository owner's comment on the ask Issue counts; anyone
+# else's comment is ignored by the job condition and re-checked in
+# scripts/lifecycle.py. Reply "继续" -> formal weekly mode.
+# Reply "停止" -> automation disabled. No reply in 7 days is handled
+# by the daily gate in update.yml.
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: price-update
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    if: >-
+      github.event.issue.title == '试运行一周结束，是否继续自动化' &&
+      github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply owner reply
+        id: reply
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          ACTOR: ${{ github.event.comment.user.login }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          python3 scripts/update.py \
+            --reply-body "$COMMENT_BODY" \
+            --actor "$ACTOR" \
+            --owner "$OWNER"
+
+      - name: Commit state change
+        if: steps.reply.outputs.handled == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+          else
+            git commit -m "chore: owner reply set automation mode to ${{ steps.reply.outputs.mode }}"
+            git push
+          fi
+
+      - name: Close ask Issue
+        if: steps.reply.outputs.handled == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh issue close "${{ github.event.issue.number }}" \
+            --comment "已按维护者回复处理：自动化模式 = ${{ steps.reply.outputs.mode }}。"
+
+      - name: Disable workflows when stopped
+        if: steps.reply.outputs.handled == 'true' && steps.reply.outputs.mode == 'disabled'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh workflow disable update.yml || true
+          gh workflow disable issue-reply.yml || true

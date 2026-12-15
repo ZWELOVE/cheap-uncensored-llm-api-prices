@@ -1,0 +1,76 @@
+name: Update prices (daily gate)
+
+# The schedule never changes: it fires daily at 02:17 UTC (about 10:17
+# Beijing). scripts/update.py reads data/state.json as a gate:
+# trial = update daily for 7 days, then open the ask Issue;
+# formal = update only every 7 days; awaiting_reply = timeout check only;
+# disabled = do nothing.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "config.json"
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: price-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run gate / update
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            python3 scripts/update.py --issue-body-out "$RUNNER_TEMP/issue-body.md"
+          else
+            # Manual dispatch or config.json push (referral link filled in):
+            # update immediately so the placeholder never stays online.
+            python3 scripts/update.py --force --issue-body-out "$RUNNER_TEMP/issue-body.md"
+          fi
+
+      - name: Create trial-end ask Issue
+        if: steps.gate.outputs.create_issue == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          url=$(gh issue create \
+            --title "试运行一周结束，是否继续自动化" \
+            --body-file "$RUNNER_TEMP/issue-body.md")
+          echo "created: $url"
+          number=$(echo "$url" | grep -oE '[0-9]+$')
+          python3 scripts/update.py --set-issue-number "$number"
+
+      - name: Commit changes if any
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+          else
+            git commit -m "chore: automated price check $(date -u +%F)"
+            git push
+          fi
+
+      - name: Disable workflows after timeout
+        if: steps.gate.outputs.disable_workflows == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh workflow disable update.yml || true
+          gh workflow disable issue-reply.yml || true
