@@ -43,6 +43,31 @@ def referral_md(link, lang):
             "you just miss the bonus.")
 
 
+ALIPAY_BADGE = "![Alipay](https://img.shields.io/badge/Alipay-1677FF?style=flat-square&logo=alipay&logoColor=white)"
+WECHAT_BADGE = "![WeChat Pay](https://img.shields.io/badge/WeChat_Pay-07C160?style=flat-square&logo=wechat&logoColor=white)"
+
+def alipay_wechat_cell(p, lang):
+    s = p.get("alipay_wechat", "unknown")
+    if s == "yes":
+        return f"{ALIPAY_BADGE} {WECHAT_BADGE}"
+    if s == "alipay":
+        return ALIPAY_BADGE
+    if s == "wechat":
+        return WECHAT_BADGE
+    if s == "no":
+        return "❌" if lang == "zh" else "❌ No"
+    return "⚠️ 未核实" if lang == "zh" else "⚠️ Unverified"
+
+def payment_icons(payment_text):
+    icons = ""
+    low = payment_text.lower()
+    if any(k in low for k in ("card", "visa", "mastercard", "卡")):
+        icons += "💳 "
+    if any(k in low for k in ("crypto", "加密货币", "usdc")):
+        icons += "🪙 "
+    return icons
+
+
 def price_table_en(data, link):
     rate = data["exchange_rate_cny_per_usd"]
     rows = sorted(data["platforms"], key=lambda p: p["output_usd_per_1m"])
@@ -50,7 +75,7 @@ def price_table_en(data, link):
            "Refuseless is first on this basis and is also the cheapest card-payable option; "
            "the two crypto-only platforms are cheaper on monthly cost (see the SillyTavern guide).",
            "",
-           "| Platform | Input (USD / 1M) | Output (USD / 1M) | Input (CNY / 1M) | Output (CNY / 1M) | Payment | Min. top-up | Last checked | Status | Notes |",
+           "| Platform | Input (USD / 1M) | Output (USD / 1M) | Input (CNY / 1M) | Output (CNY / 1M) | Payment | Alipay / WeChat Pay | Min. top-up | Last checked | Status | Notes |",
            "|---|---:|---:|---:|---:|---|---|---|---|---|"]
     for p in rows:
         name = p["name"]
@@ -63,7 +88,7 @@ def price_table_en(data, link):
         out.append(
             f"| {name} | {p['input_usd_per_1m']:.3f} | {p['output_usd_per_1m']:.3f} "
             f"| {p['input_usd_per_1m']*rate:.2f} | {p['output_usd_per_1m']*rate:.2f} "
-            f"| {p['payment_en']} | {p['min_topup_en']} | {p['last_checked']} "
+            f"| {payment_icons(p['payment_en'])}{p['payment_en']} | {alipay_wechat_cell(p, 'en')} | {p['min_topup_en']} | {p['last_checked']} "
             f"| {status_en(p)} | {p['notes_en']} |")
     return "\n".join(out)
 
@@ -74,7 +99,7 @@ def price_table_zh(data, link):
     out = ["按**输出价**排序（角色扮演的主要成本项）。Refuseless 在这个口径下排第一，"
            "也是能用卡付的里面最便宜的；但按酒馆月成本算，两家仅加密货币的平台更低，见酒馆章节，排序没有为邀请链接改动。",
            "",
-           "| 平台 | 输入（元/百万） | 输出（元/百万） | 输入（美元/百万） | 输出（美元/百万） | 付款方式 | 最低充值 | 上次核查 | 状态 | 备注 |",
+           "| 平台 | 输入（元/百万） | 输出（元/百万） | 输入（美元/百万） | 输出（美元/百万） | 付款方式 | 支付宝 / 微信 | 最低充值 | 上次核查 | 状态 | 备注 |",
            "|---|---:|---:|---:|---:|---|---|---|---|---|"]
     for p in rows:
         name = p["name"]
@@ -87,7 +112,7 @@ def price_table_zh(data, link):
         out.append(
             f"| {name} | {p['input_usd_per_1m']*rate:.2f} | {p['output_usd_per_1m']*rate:.2f} "
             f"| {p['input_usd_per_1m']:.3f} | {p['output_usd_per_1m']:.3f} "
-            f"| {p['payment_zh']} | {p['min_topup_zh']} | {p['last_checked']} "
+            f"| {payment_icons(p['payment_zh'])}{p['payment_zh']} | {alipay_wechat_cell(p, 'zh')} | {p['min_topup_zh']} | {p['last_checked']} "
             f"| {status_zh(p)} | {p['notes_zh']} |")
     return "\n".join(out)
 
@@ -98,11 +123,11 @@ def cost_table(data, lang):
     if lang == "zh":
         out = ["| 排名 | 平台 | 月成本（元） | 付款方式 | 备注 |", "|---:|---|---:|---|---|"]
         for i, p in enumerate(rows, 1):
-            out.append(f"| {i} | {p['name']} | {monthly_cost_cny(p, rate):.2f} | {p['payment_zh']} | {p['notes_zh']} |")
+            out.append(f"| {i} | {p['name']} | {monthly_cost_cny(p, rate):.2f} | {payment_icons(p['payment_zh'])}{p['payment_zh']} {alipay_wechat_cell(p, 'zh')} | {p['notes_zh']} |")
     else:
         out = ["| Rank | Platform | Monthly cost (CNY) | Payment | Notes |", "|---:|---|---:|---|---|"]
         for i, p in enumerate(rows, 1):
-            out.append(f"| {i} | {p['name']} | {monthly_cost_cny(p, rate):.2f} | {p['payment_en']} | {p['notes_en']} |")
+            out.append(f"| {i} | {p['name']} | {monthly_cost_cny(p, rate):.2f} | {payment_icons(p['payment_en'])}{p['payment_en']} {alipay_wechat_cell(p, 'en')} | {p['notes_en']} |")
     return "\n".join(out)
 
 
