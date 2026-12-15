@@ -22,7 +22,9 @@
       "payment_zh": "仅加密货币",
       "price_api_url": null,
       "price_page_url": null,
-      "website": "https://inference.dagon.so"
+      "website": "https://inference.dagon.so",
+      "alipay_wechat": "no",
+      "alipay_wechat_note_zh": "仅加密货币，不支持"
     },
     {
       "card_accepted": false,
@@ -41,7 +43,9 @@
       "payment_zh": "仅加密货币",
       "price_api_url": null,
       "price_page_url": null,
-      "website": "https://lutheos.com"
+      "website": "https://lutheos.com",
+      "alipay_wechat": "no",
+      "alipay_wechat_note_zh": "仅加密货币，不支持"
     },
     {
       "card_accepted": true,
@@ -57,11 +61,13 @@
       "notes_en": "1214 build. Lowest output price overall and the cheapest card-payable option in this table. Referral disclosure below.",
       "notes_zh": "1214 版。输出价为全表最低，也是能用卡付的里面最便宜的。邀请链接披露见下。",
       "output_usd_per_1m": 0.38,
-      "payment_en": "Visa / Mastercard / crypto",
-      "payment_zh": "Visa / 万事达 / 加密货币",
+      "payment_en": "Visa / Mastercard / Alipay / crypto",
+      "payment_zh": "Visa/Mastercard/支付宝/加密货币",
       "price_api_url": "https://api.refuseless.com/v1/models",
       "price_page_url": "https://refuseless.com",
-      "website": "https://refuseless.com"
+      "website": "https://refuseless.com",
+      "alipay_wechat": "alipay",
+      "alipay_wechat_note_zh": "支持支付宝（维护者 2026-12-15 在充值结账页看到，官网定价页未列）；微信未见"
     },
     {
       "card_accepted": true,
@@ -80,7 +86,9 @@
       "payment_zh": "收卡（OpenScale 有卡手续费）",
       "price_api_url": null,
       "price_page_url": null,
-      "website": null
+      "website": null,
+      "alipay_wechat": "unknown",
+      "alipay_wechat_note_zh": "官方只列卡/USDC，未见支付宝/微信"
     },
     {
       "card_accepted": null,
@@ -99,7 +107,9 @@
       "payment_zh": "未核实",
       "price_api_url": null,
       "price_page_url": null,
-      "website": "https://commentllm.com"
+      "website": "https://commentllm.com",
+      "alipay_wechat": "unknown",
+      "alipay_wechat_note_zh": "只见卡/加密货币，未见支付宝/微信"
     },
     {
       "card_accepted": true,
@@ -118,7 +128,9 @@
       "payment_zh": "收卡，要过卡和 IP 检查",
       "price_api_url": null,
       "price_page_url": null,
-      "website": null
+      "website": null,
+      "alipay_wechat": "unknown",
+      "alipay_wechat_note_zh": "只见卡验证，未见支付宝/微信"
     },
     {
       "card_accepted": true,
@@ -137,7 +149,9 @@
       "payment_zh": "收卡",
       "price_api_url": null,
       "price_page_url": null,
-      "website": "https://openuncensored.com"
+      "website": "https://openuncensored.com",
+      "alipay_wechat": "yes",
+      "alipay_wechat_note_zh": "官网称有用户以支付宝/微信支付，结账页为准"
     },
     {
       "card_accepted": true,
@@ -156,7 +170,9 @@
       "payment_zh": "收卡",
       "price_api_url": null,
       "price_page_url": null,
-      "website": null
+      "website": null,
+      "alipay_wechat": "unknown",
+      "alipay_wechat_note_zh": "Venice 未见；NanoGPT 官方未列，第三方称微信一次性包，未核实"
     },
     {
       "card_accepted": true,
@@ -175,7 +191,9 @@
       "payment_zh": "收卡",
       "price_api_url": null,
       "price_page_url": null,
-      "website": "https://trymorse.ai"
+      "website": "https://trymorse.ai",
+      "alipay_wechat": "unknown",
+      "alipay_wechat_note_zh": "只见卡/加密货币，未见支付宝/微信"
     }
   ]
 }
