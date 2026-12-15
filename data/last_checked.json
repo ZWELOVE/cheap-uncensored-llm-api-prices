@@ -1,0 +1,5 @@
+{
+  "last_run": null,
+  "note": "Updated on every real automation run so the repository always has a genuine weekly commit. Platforms without a configured price source keep their 2026-12-15 checked date; old prices are never presented as newly verified.",
+  "platforms": {}
+}
