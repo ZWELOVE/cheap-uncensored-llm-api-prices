@@ -46,7 +46,7 @@ shows its own last-checked date, and stale rows are never relabelled as fresh.
 Sorted by **output price** (the main cost driver for roleplay). Refuseless is first on this basis and is also the cheapest card-payable option; the two crypto-only platforms are cheaper on monthly cost (see the SillyTavern guide).
 
 | Platform | Input (USD / 1M) | Output (USD / 1M) | Input (CNY / 1M) | Output (CNY / 1M) | Payment | Alipay / WeChat Pay | Min. top-up | Last checked | Status | Notes |
-|---|---:|---:|---:|---:|---|---|---|---|---|
+|---|---:|---:|---:|---:|---|---|---|---|---|---|
 | [Refuseless (referral link)](https://refuseless.com/?ref=sn20itro) | 0.110 | 0.380 | 0.79 | 2.74 | 💳 🪙 Visa / Mastercard / Alipay / crypto | ![Alipay](https://img.shields.io/badge/Alipay-1677FF?style=flat-square&logo=alipay&logoColor=white) | About CNY 36 | 2026-12-15 | Auto-check configured | 1214 build. Lowest output price overall and the cheapest card-payable option in this table. Referral disclosure below. |
 | [Dagon Inference](https://inference.dagon.so) | 0.099 | 0.396 | 0.71 | 2.85 | 🪙 Crypto only | ❌ No | Unverified | 2026-12-15 | No auto price source configured | Cheapest monthly cost in the SillyTavern scenario, but crypto-only. |
 | [Lutheos](https://lutheos.com) | 0.100 | 0.400 | 0.72 | 2.88 | 🪙 Crypto only | ❌ No | Unverified | 2026-12-15 | No auto price source configured | Second cheapest monthly cost, but crypto-only. |
