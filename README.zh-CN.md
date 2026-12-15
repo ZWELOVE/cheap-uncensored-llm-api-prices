@@ -1,11 +1,35 @@
-# 未审查大模型 API 价格对比（DeepSeek 未审查版 / abliterated）
+<p align="center">
+  <img src="assets/banner.svg" alt="未审查大模型 API 价格对比 — SillyTavern 酒馆指南与 DeepSeek 未审查版比价" width="100%">
+</p>
 
-[English](README.md) · [酒馆接入指南](docs/sillytavern.zh-CN.md) · [SillyTavern guide](docs/sillytavern.md)
+<h1 align="center">未审查大模型 API 价格对比</h1>
 
-**SillyTavern 酒馆用户选未审查 API 看这一篇就够了。** 本页对比 9 家平台的
-DeepSeek V4.1 Flash 未审查版（abliterated）价格，重点写中文用户最关心的事：
-大陆发的万事达/Visa 借记卡能不能付、支不支持支付宝、最低充多少、退款怎么算、
-会不会跑路。酒馆 API、酒馆未审查模型、SillyTavern 接入、角色扮演 API 便宜，
+<p align="center">
+  <b>SillyTavern 酒馆用户选未审查 API，看这一篇就够了。</b><br>
+  对比 9 家平台的 DeepSeek V4.1 Flash 未审查版（abliterated）价格，<br>
+  重点写中文用户最关心的事：大陆万事达 / Visa 借记卡能不能付、<br>
+  支不支持支付宝、最低充多少、退款怎么算、会不会跑路。
+</p>
+
+<p align="center">
+  <a href="README.md"><img alt="English" src="https://img.shields.io/badge/English-README-1f3a5f?style=flat-square"></a>
+  <a href="#价格表deepseek-v41-flash-未审查版"><img alt="平台：9 家" src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-9_%E5%AE%B6-b91c1c?style=flat-square"></a>
+  <a href="#数据与自动化"><img alt="每天自动核查" src="https://img.shields.io/badge/%E4%BB%B7%E6%A0%BC-%E6%AF%8F%E5%A4%A9%E8%87%AA%E5%8A%A8%E6%A0%B8%E6%9F%A5-2f6f6a?style=flat-square"></a>
+  <a href="docs/sillytavern.zh-CN.md"><img alt="酒馆接入指南" src="https://img.shields.io/badge/%E9%85%92%E9%A6%86-%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97-d9a441?style=flat-square"></a>
+  <a href="#中文用户付款专题"><img alt="大陆卡付款专题" src="https://img.shields.io/badge/%E5%A4%A7%E9%99%86%E5%8D%A1-%E4%BB%98%E6%AC%BE%E4%B8%93%E9%A2%98-5b4a8a?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="docs/sillytavern.zh-CN.md">酒馆接入指南</a> ·
+  <a href="docs/sillytavern.md">SillyTavern guide</a>
+</p>
+
+| 💳 能用卡付最便宜 | 🎭 酒馆月成本 | 🔄 价格新鲜度 | 🧾 中文付款专题 |
+|---|---|---|---|
+| **输出约 2.74 元 / 百万**（Refuseless） | **约 9.18 元 / 月**（典型酒馆用量） | 自动化每天核查，每行标上次核查日期，旧价不冒充新价 | 大陆借记卡、支付宝、最低充值、退款与跑路风险，一次写清 |
+
+酒馆 API、酒馆未审查模型、SillyTavern 接入、角色扮演 API 便宜——
 这些关键词对应的答案都在下面和酒馆章节里。
 
 价格核查日期 **2026-12-15**。人民币价按固定汇率约 7.2 元兑 1 美元换算
@@ -13,22 +37,28 @@ DeepSeek V4.1 Flash 未审查版（abliterated）价格，重点写中文用户�
 还会叠加可能的跨境/货币转换费用。自动化会核查已配置的价格源并重新生成
 下表；每行都标上次核查日期，旧价不会冒充新价。
 
+**目录：** [价格表](#价格表deepseek-v41-flash-未审查版) ·
+[中文用户付款专题](#中文用户付款专题) · [酒馆（SillyTavern）](#酒馆sillytavern) ·
+[常见问题](#常见问题) · [数据与自动化](#数据与自动化)
+
+---
+
 ## 价格表（DeepSeek V4.1 Flash 未审查版）
 
 <!-- BEGIN:price-table-zh -->
 按**输出价**排序（角色扮演的主要成本项）。Refuseless 在这个口径下排第一，也是能用卡付的里面最便宜的；但按酒馆月成本算，两家仅加密货币的平台更低，见酒馆章节，排序没有为邀请链接改动。
 
-| 平台 | 输入（元/百万） | 输出（元/百万） | 输入（美元/百万） | 输出（美元/百万） | 付款方式 | 最低充值 | 上次核查 | 状态 | 备注 |
+| 平台 | 输入（元/百万） | 输出（元/百万） | 输入（美元/百万） | 输出（美元/百万） | 付款方式 | 支付宝 / 微信 | 最低充值 | 上次核查 | 状态 | 备注 |
 |---|---:|---:|---:|---:|---|---|---|---|---|
-| [Refuseless（邀请链接）](https://refuseless.com/?ref=sn20itro) | 0.79 | 2.74 | 0.110 | 0.380 | Visa / 万事达 / 加密货币 | 约 36 元 | 2026-12-15 | 已配置自动核查 | 1214 版。输出价为全表最低，也是能用卡付的里面最便宜的。邀请链接披露见下。 |
-| [Dagon Inference](https://inference.dagon.so) | 0.71 | 2.85 | 0.099 | 0.396 | 仅加密货币 | 未核实 | 2026-12-15 | 未配置自动抓价源 | 酒馆月成本最低，但只能用加密货币付款。 |
-| [Lutheos](https://lutheos.com) | 0.72 | 2.88 | 0.100 | 0.400 | 仅加密货币 | 未核实 | 2026-12-15 | 未配置自动抓价源 | 酒馆月成本第二低，但只能用加密货币付款。 |
-| Abliterator / OpenScale | 0.86 | 3.24 | 0.120 | 0.450 | 收卡（OpenScale 有卡手续费） | 未核实 | 2026-12-15 | 未配置自动抓价源 | OpenScale 的卡手续费未计入 token 牌价。 |
-| [CommentLLM](https://commentllm.com) | 1.08 | 4.18 | 0.150 | 0.580 | 未核实 | 未核实 | 2026-12-15 | 未配置自动抓价源 | 付款方式未核实，不要默认大陆发行的卡能付。 |
-| Experiential Labs | 1.62 | 6.48 | 0.225 | 0.900 | 收卡，要过卡和 IP 检查 | 未核实 | 2026-12-15 | 未配置自动抓价源 | 付款前要过卡和 IP 检查，门槛更高。 |
-| [OpenUncensored](https://openuncensored.com) | 2.38 | 9.50 | 0.330 | 1.320 | 收卡 | 未核实 | 2026-12-15 | 未配置自动抓价源 | 1214 版，路由器模式。价格已于 2026-12-15 按其官网文档更正（草稿表原为 0.28 / 1.12）。 |
-| Venice / NanoGPT | 2.38 | 9.50 | 0.330 | 1.320 | 收卡 | 未核实 | 2026-12-15 | 未配置自动抓价源 | 品牌更知名，token 价格明显更高。 |
-| [Morse](https://trymorse.ai) | 3.60 | 10.80 | 0.500 | 1.500 | 收卡 | 未核实 | 2026-12-15 | 未配置自动抓价源 | 主打不留存数据；本表价格最高。 |
+| [Refuseless（邀请链接）](https://refuseless.com/?ref=sn20itro) | 0.79 | 2.74 | 0.110 | 0.380 | 💳 🪙 Visa/Mastercard/支付宝/加密货币 | ![Alipay](https://img.shields.io/badge/Alipay-1677FF?style=flat-square&logo=alipay&logoColor=white) | 约 36 元 | 2026-12-15 | 已配置自动核查 | 1214 版。输出价为全表最低，也是能用卡付的里面最便宜的。邀请链接披露见下。 |
+| [Dagon Inference](https://inference.dagon.so) | 0.71 | 2.85 | 0.099 | 0.396 | 🪙 仅加密货币 | ❌ | 未核实 | 2026-12-15 | 未配置自动抓价源 | 酒馆月成本最低，但只能用加密货币付款。 |
+| [Lutheos](https://lutheos.com) | 0.72 | 2.88 | 0.100 | 0.400 | 🪙 仅加密货币 | ❌ | 未核实 | 2026-12-15 | 未配置自动抓价源 | 酒馆月成本第二低，但只能用加密货币付款。 |
+| Abliterator / OpenScale | 0.86 | 3.24 | 0.120 | 0.450 | 💳 收卡（OpenScale 有卡手续费） | ⚠️ 未核实 | 未核实 | 2026-12-15 | 未配置自动抓价源 | OpenScale 的卡手续费未计入 token 牌价。 |
+| [CommentLLM](https://commentllm.com) | 1.08 | 4.18 | 0.150 | 0.580 | 未核实 | ⚠️ 未核实 | 未核实 | 2026-12-15 | 未配置自动抓价源 | 付款方式未核实，不要默认大陆发行的卡能付。 |
+| Experiential Labs | 1.62 | 6.48 | 0.225 | 0.900 | 💳 收卡，要过卡和 IP 检查 | ⚠️ 未核实 | 未核实 | 2026-12-15 | 未配置自动抓价源 | 付款前要过卡和 IP 检查，门槛更高。 |
+| [OpenUncensored](https://openuncensored.com) | 2.38 | 9.50 | 0.330 | 1.320 | 💳 收卡 | ![Alipay](https://img.shields.io/badge/Alipay-1677FF?style=flat-square&logo=alipay&logoColor=white) ![WeChat Pay](https://img.shields.io/badge/WeChat_Pay-07C160?style=flat-square&logo=wechat&logoColor=white) | 未核实 | 2026-12-15 | 未配置自动抓价源 | 1214 版，路由器模式。价格已于 2026-12-15 按其官网文档更正（草稿表原为 0.28 / 1.12）。 |
+| Venice / NanoGPT | 2.38 | 9.50 | 0.330 | 1.320 | 💳 收卡 | ⚠️ 未核实 | 未核实 | 2026-12-15 | 未配置自动抓价源 | 品牌更知名，token 价格明显更高。 |
+| [Morse](https://trymorse.ai) | 3.60 | 10.80 | 0.500 | 1.500 | 💳 收卡 | ⚠️ 未核实 | 未核实 | 2026-12-15 | 未配置自动抓价源 | 主打不留存数据；本表价格最高。 |
 <!-- END:price-table-zh -->
 
 <!-- BEGIN:referral-zh -->
@@ -53,8 +83,13 @@ DeepSeek V4.1 Flash 未审查版（abliterated）价格，重点写中文用户�
 
 ### 支付宝 / 微信？
 
-本表 9 家平台是否支持支付宝，**均未核实**，不要按「支持」做预算。
-已知支持支付宝的是 OpenRouter，但它没有 DeepSeek 未审查版（只有
+9 家逐家核查结果（2026-12-15，表内「支付宝 / 微信」列同步标注）：
+**OpenUncensored 支持支付宝和微信支付**（官网称有用户以这两种方式付款，
+实际以结账页显示为准）；**Refuseless 支持支付宝**（维护者 2026-12-15 在充值结账页看到，官网定价页未列，微信未见）；**Dagon Inference、
+Lutheos 不支持**（仅加密货币）；
+其余 5 家官方未列支付宝/微信，标为未核实，不要按「支持」做预算，
+其中 NanoGPT 有第三方称微信一次性包，官方未列，未核实。
+表外已知支持支付宝的是 OpenRouter，但它没有 DeepSeek 未审查版（只有
 Venice Uncensored，输入约 1.44 元、输出约 6.48 元/百万，以及角色扮演
 小模型 Llama 3 8B Lunaris，输入约 0.29 元、输出约 0.36 元/百万），
 不在本表对比范围内。
@@ -92,19 +127,34 @@ Refuseless 约 9.18 元）。想要大品牌：Venice / NanoGPT，月成本约 3
 
 ## 常见问题
 
-**什么是 abliterated？** 通过修改模型权重去掉/大幅削弱拒绝行为的版本，
+<details>
+<summary><b>什么是 abliterated？</b></summary>
+
+通过修改模型权重去掉/大幅削弱拒绝行为的版本，
 角色扮演和小说续写基本不拒绝。它不提升智力，质量取决于基座模型和
 平台是否真的在跑这个模型。
 
-**价格保真吗？** 不保证。小平台调价、加费、跑路都常见，所以每行标
+</details>
+
+<details>
+<summary><b>价格保真吗？</b></summary>
+
+不保证。小平台调价、加费、跑路都常见，所以每行标
 上次核查日期。目前只有 Refuseless 配置了公开价格源做自动核查；其余
 其余 8 家尚未配置自动抓价源，价格保留 2026-12-15 核查值并标注
 「未配置自动抓价源」；表中平台名链接到已核实的官网（合并条目与
 未核实官网的不加链接）——宁可写明缺口，也不编 URL 假装全自动。
 
-**邀请链接是广告吗？** 是已披露的邀请链接（表下和文末各一份披露）。
+</details>
+
+<details>
+<summary><b>邀请链接是广告吗？</b></summary>
+
+是已披露的邀请链接（表下和文末各一份披露）。
 排序由脚本按价格自动算，不为链接改名次：按酒馆月成本，两家仅
 加密货币的平台排在 Refuseless 前面，表里写得明明白白。
+
+</details>
 
 ## 数据与自动化
 
@@ -118,3 +168,9 @@ Refuseless 约 9.18 元）。想要大品牌：Venice / NanoGPT，月成本约 3
 <!-- BEGIN:referral-zh -->
 > **邀请链接披露**：[Refuseless 邀请链接 / referral link](https://refuseless.com/?ref=sn20itro) 是维护者的 Refuseless 邀请链接。通过它注册并累计充值达到官网提示的门槛，你可获赠送额度（2026-12-15 实测注册弹窗为累计约 144 元送约 36 元，与邀请页约 72 元的说法不一致，以注册时页面提示为准）；维护者可得约 36 元佣金。不通过邀请链接注册价格不变，只是没有赠送。
 <!-- END:referral-zh -->
+
+---
+
+<p align="center">
+  ⭐ 觉得这份对比有用，点个 <b>Star</b> 收藏一下，价格更新时更容易找到。
+</p>
