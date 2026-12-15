@@ -76,7 +76,7 @@ def price_table_en(data, link):
            "the two crypto-only platforms are cheaper on monthly cost (see the SillyTavern guide).",
            "",
            "| Platform | Input (USD / 1M) | Output (USD / 1M) | Input (CNY / 1M) | Output (CNY / 1M) | Payment | Alipay / WeChat Pay | Min. top-up | Last checked | Status | Notes |",
-           "|---|---:|---:|---:|---:|---|---|---|---|---|"]
+           "|---|---:|---:|---:|---:|---|---|---|---|---|---|"]
     for p in rows:
         name = p["name"]
         if p.get("website") and p["id"] != "refuseless":
@@ -100,7 +100,7 @@ def price_table_zh(data, link):
            "也是能用卡付的里面最便宜的；但按酒馆月成本算，两家仅加密货币的平台更低，见酒馆章节，排序没有为邀请链接改动。",
            "",
            "| 平台 | 输入（元/百万） | 输出（元/百万） | 输入（美元/百万） | 输出（美元/百万） | 付款方式 | 支付宝 / 微信 | 最低充值 | 上次核查 | 状态 | 备注 |",
-           "|---|---:|---:|---:|---:|---|---|---|---|---|"]
+           "|---|---:|---:|---:|---:|---|---|---|---|---|---|"]
     for p in rows:
         name = p["name"]
         if p.get("website") and p["id"] != "refuseless":
