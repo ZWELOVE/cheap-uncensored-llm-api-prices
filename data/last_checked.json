@@ -1,5 +1,84 @@
 {
-  "last_run": null,
-  "note": "Updated on every real automation run so the repository always has a genuine weekly commit. Platforms without a configured price source keep their 2026-12-15 checked date; old prices are never presented as newly verified.",
-  "platforms": {}
+  "last_run": "2026-12-15",
+  "note": "Refreshed on every real run. Platforms without a configured source keep their original checked date in prices.json.",
+  "platforms": {
+    "dagon-inference": {
+      "status": "no_source_configured",
+      "last_checked": "2026-12-15"
+    },
+    "lutheos": {
+      "status": "no_source_configured",
+      "last_checked": "2026-12-15"
+    },
+    "refuseless": {
+      "status": "blocked_inconclusive",
+      "detail": "https://api.refuseless.com/v1/models HTTP 403",
+      "last_checked": "2026-12-15"
+    },
+    "abliterator-openscale": {
+      "status": "no_source_configured",
+      "last_checked": "2026-12-15"
+    },
+    "commentllm": {
+      "status": "no_source_configured",
+      "last_checked": "2026-12-15"
+    },
+    "experiential-labs": {
+      "status": "no_source_configured",
+      "last_checked": "2026-12-15"
+    },
+    "openuncensored": {
+      "status": "no_source_configured",
+      "last_checked": "2026-12-15"
+    },
+    "venice-nanogpt": {
+      "status": "no_source_configured",
+      "last_checked": "2026-12-15"
+    },
+    "morse": {
+      "status": "no_source_configured",
+      "last_checked": "2026-12-15"
+    }
+  },
+  "links": {
+    "dagon-inference": {
+      "url": "https://inference.dagon.so",
+      "status": "ok",
+      "http": 200
+    },
+    "lutheos": {
+      "url": "https://lutheos.com",
+      "status": "ok",
+      "http": 200
+    },
+    "refuseless": {
+      "url": "https://refuseless.com",
+      "status": "ok",
+      "http": 200
+    },
+    "abliterator-openscale": {
+      "status": "no_url_configured"
+    },
+    "commentllm": {
+      "url": "https://commentllm.com",
+      "status": "ok",
+      "http": 200
+    },
+    "experiential-labs": {
+      "status": "no_url_configured"
+    },
+    "openuncensored": {
+      "url": "https://openuncensored.com",
+      "status": "ok",
+      "http": 200
+    },
+    "venice-nanogpt": {
+      "status": "no_url_configured"
+    },
+    "morse": {
+      "url": "https://trymorse.ai",
+      "status": "ok",
+      "http": 200
+    }
+  }
 }

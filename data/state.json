@@ -1,8 +1,24 @@
 {
   "awaiting_since": null,
   "issue_number": null,
-  "last_update": null,
+  "last_update": "2026-12-15",
   "mode": "trial",
-  "run_log": [],
-  "trial_start": null
+  "run_log": [
+    {
+      "date": "2026-12-15",
+      "action": "run_update",
+      "platforms": {
+        "dagon-inference": "no_source_configured",
+        "lutheos": "no_source_configured",
+        "refuseless": "blocked_inconclusive",
+        "abliterator-openscale": "no_source_configured",
+        "commentllm": "no_source_configured",
+        "experiential-labs": "no_source_configured",
+        "openuncensored": "no_source_configured",
+        "venice-nanogpt": "no_source_configured",
+        "morse": "no_source_configured"
+      }
+    }
+  ],
+  "trial_start": "2026-12-15"
 }
