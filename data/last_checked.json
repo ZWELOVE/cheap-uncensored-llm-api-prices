@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-20",
+  "last_run": "2026-12-21",
   "note": "Refreshed on every real run. Platforms without a configured source keep their original checked date in prices.json.",
   "platforms": {
     "dagon-inference": {
